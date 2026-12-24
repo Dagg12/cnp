@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f38">
+  <meta name="description" content="Create a Centalytics account.">
+  <title>Create an account — Centalytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <aside class="auth-aside">
+      <a class="auth-brand" href="index.html" aria-label="Centalytics home"><img src="assets/centalytics-logo.png" alt="Centalytics"></a>
+      <div class="auth-aside-copy">
+        <div class="eyebrow"><span class="eyebrow-icon">✦</span> A MORE CONNECTED HEALTHCARE JOURNEY</div>
+        <h1>Care works better<br><span>when we connect.</span></h1>
+        <p>One place for patients and healthcare teams to stay connected throughout the care journey.</p>
+        <div class="auth-aside-note"><span class="pulse"></span> A simple start to a more connected experience.</div>
+      </div>
+      <a class="auth-back" href="index.html">← Back to Centalytics</a>
+    </aside>
+
+    <section class="auth-main" aria-labelledby="register-title">
+      <div class="auth-card auth-card-register">
+        <div class="auth-kicker">JOIN CENTALYTICS</div>
+        <h2 id="register-title">Create your account</h2>
+        <p class="auth-intro">Choose the account type that best describes you.</p>
+        <p class="auth-notice" role="note">Prototype only: account creation and identity checks are not connected. Use fictional details; no information is submitted or saved.</p>
+
+        <div class="auth-form" data-auth-form role="form" aria-label="Registration details">
+          <fieldset class="auth-role-select">
+            <legend>I’m registering as</legend>
+            <div class="auth-role-options">
+              <label class="auth-role-option"><input type="radio" name="accountType" value="patient" checked><span>Patient</span></label>
+              <label class="auth-role-option"><input type="radio" name="accountType" value="doctor"><span>Doctor / practice</span></label>
+              <label class="auth-role-option"><input type="radio" name="accountType" value="admin"><span>Hospital admin</span></label>
+            </div>
+          </fieldset>
+
+          <div class="auth-fields-grid">
+            <div class="auth-field">
+              <label for="first-name">First names</label>
+              <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="Your first name" required>
+            </div>
+            <div class="auth-field">
+              <label for="surname">Surname</label>
+              <input id="surname" name="surname" type="text" autocomplete="family-name" placeholder="Your surname" required>
+            </div>
+
+            <div class="auth-field">
+              <label for="document-type">Document type</label>
+              <select id="document-type" name="documentType" required>
+                <option value="sa-id">South African ID</option>
+                <option value="passport">Passport</option>
+              </select>
+            </div>
+            <div class="auth-field">
+              <label for="identity-number" data-identity-label>South African ID number</label>
+              <input id="identity-number" name="identityNumber" type="text" autocomplete="off" placeholder="Enter a fictional ID number" required>
+            </div>
+
+            <div class="auth-field" data-passport-fields hidden>
+              <label for="passport-country">Passport country</label>
+              <input id="passport-country" name="passportCountry" type="text" autocomplete="country-name" placeholder="Country">
+            </div>
+            <div class="auth-field" data-passport-fields hidden>
+              <label for="passport-expiry">Passport expiry date</label>
+              <input id="passport-expiry" name="passportExpiry" type="date">
+            </div>
+
+            <div class="auth-field">
+              <label for="date-of-birth">Date of birth</label>
+              <input id="date-of-birth" name="dateOfBirth" type="date" autocomplete="bday" required>
+              <small>Registration is for people aged 18 and over.</small>
+            </div>
+            <div class="auth-field">
+              <label for="mobile">Mobile number</label>
+              <input id="mobile" name="mobile" type="tel" autocomplete="tel" placeholder="082 000 0000" required>
+            </div>
+
+            <div class="auth-field auth-field-full">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="auth-conditional-fields auth-field-full" data-staff-fields hidden>
+              <div class="auth-field">
+                <label for="facility">Hospital or practice name</label>
+                <input id="facility" name="facility" type="text" placeholder="Facility name">
+              </div>
+              <div class="auth-field" data-doctor-fields hidden>
+                <label for="professional-number">HPCSA number</label>
+                <input id="professional-number" name="professionalNumber" type="text" placeholder="Professional registration number">
+              </div>
+              <p class="auth-field-hint auth-field-full">Professional and facility details require verification before staff access is approved.</p>
+            </div>
+
+            <div class="auth-field auth-field-full">
+              <label for="create-password">Create password</label>
+              <input id="create-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+            </div>
+          </div>
+
+          <label class="auth-checkbox auth-consent"><input type="checkbox" name="prototypeAcknowledgement" required> <span>I understand this prototype does not submit or store my information.</span></label>
+          <button class="button button-primary auth-submit" type="button" data-auth-action>Create account <span aria-hidden="true">↗</span></button>
+          <p class="auth-status" data-auth-status aria-live="polite"></p>
+        </div>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+        <a class="auth-mobile-back" href="index.html">← Back to Centalytics</a>
+      </div>
+      <p class="auth-footer">Centalytics is under development. Do not enter real personal or health information.</p>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
